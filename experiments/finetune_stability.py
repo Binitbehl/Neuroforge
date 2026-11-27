@@ -71,6 +71,9 @@ chunks = chunks[torch.randperm(len(chunks), generator=torch.Generator().manual_s
 held, train = chunks[:32], chunks[32:]
 print(f"Data: {DATA} | {len(ids):,} tokens | {len(train)} train chunks | {len(held)} held-out chunks", flush=True)
 
+os.makedirs("checkpoints", exist_ok=True)
+torch.save(model.state_dict(), f"checkpoints/pythia70m_{TAG}.pt")
+
 print("\nAnalysing the base model...", flush=True)
 before = analyse(model, held)
 print(f"  base: held-out loss {before['loss']:.3f} | induction repeat accuracy {before['acc']:.0%}", flush=True)
