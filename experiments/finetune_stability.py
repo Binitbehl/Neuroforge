@@ -71,8 +71,6 @@ chunks = chunks[torch.randperm(len(chunks), generator=torch.Generator().manual_s
 held, train = chunks[:32], chunks[32:]
 print(f"Data: {DATA} | {len(ids):,} tokens | {len(train)} train chunks | {len(held)} held-out chunks", flush=True)
 
-os.makedirs("checkpoints", exist_ok=True)
-torch.save(model.state_dict(), f"checkpoints/pythia70m_{TAG}.pt")
 
 print("\nAnalysing the base model...", flush=True)
 before = analyse(model, held)
@@ -97,7 +95,10 @@ model.eval()
 for p in model.parameters():
     p.requires_grad_(True)
 
+os.makedirs("checkpoints", exist_ok=True)
+torch.save(model.state_dict(), f"checkpoints/pythia70m_{TAG}.pt")
 print("\nAnalysing the fine-tuned model...", flush=True)
+
 after = analyse(model, held)
 
 b, a = before["r"], after["r"]
